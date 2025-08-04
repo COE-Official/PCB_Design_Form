@@ -1,0 +1,23 @@
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+
+  sheet.appendRow([
+    data.fullName,
+    data.rollNo,
+    data.branch,
+    data.email,
+    data.phone,
+    data.year,
+    data.division,
+    data.cgpa,
+    data.skills,
+    data.why_attend,
+    data.questions,
+    new Date()
+  ]);
+
+  return ContentService
+    .createTextOutput("Success")
+    .setMimeType(ContentService.MimeType.TEXT);
+}
